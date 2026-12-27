@@ -1,26 +1,84 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root{--gold:#ffca16;--edge:6vw}
+body{background:#090a0b;color:white;font-family:Arial,Helvetica,sans-serif}
+header,footer,.bottom,.bottom a,.brand,nav,.btn,.bottom span,.bottom button{display:flex;align-items:center}
+header,footer,.bottom{justify-content:space-between;padding:0 var(--edge)}
+header{height:98px;border-bottom:1px solid #ffffff23;background:#06070850}
+.brand,footer strong{font-size:28px;font-weight:850;letter-spacing:-1.6px}
+.brand i{width:34px;height:24px;transform:skew(-27deg);margin:0 15px 0 6px;background:repeating-linear-gradient(90deg,var(--gold) 0 9px,transparent 9px 12px)}
+nav{gap:3vw;font-size:15px;color:#dedede;font-weight:500}
+.btn{width:fit-content;justify-content:center;background:var(--gold);color:#090909;font-size:16px;font-weight:700;border-radius:100px;padding:0 26px;height:56px;gap:13px;white-space:nowrap}
+.btn svg{width:21px}
+button,.btn{cursor:pointer;transition:.2s}
+.btn:hover,.bottom button:hover{background:white;color:black}
+header .btn{height:46px;font-size:15px;padding:0 21px}
+.outlineBtn{background:#09090966;color:white;border:1px solid #ffffff65;gap:9px}
+.intro{position:absolute;left:var(--edge);top:49%;transform:translateY(-50%)}
+small,.bottom a{display:flex;align-items:center;gap:15px;text-transform:uppercase;font-size:12px;font-weight:bold;letter-spacing:2.3px}
+small:before{content:'';width:40px;height:2px;background:var(--gold)}
+h1,h2{font-size:min(7.65vw,12vh);font-weight:750;line-height:.99;letter-spacing:-.068em;margin:26px 0}
+em{font-style:normal}
+p{color:#c3c6cc;font-size:18px;line-height:1.6;max-width:620px}
+.intro p{max-width:min(32vw,430px);margin-bottom:34px;font-size:clamp(16px,1.32vw,21px)}
+.bottom{position:absolute;bottom:5%;width:100%;font-size:14px;color:#aaa}
+.bottom a{font-size:11px;color:#ddd}
+.bottom span,.bottom button{border:1px solid #ffffff55;border-radius:100%;width:46px;height:46px;justify-content:center;color:white}
+.bottom span{width:36px;height:36px;color:var(--gold)}
+.bottom button:first-of-type{margin-left:15px}
+.bottom button svg{width:20px}
+.bottom b{color:white}
+.track{width:95px;background:#ffffff50;height:2px}
+.track div{background:var(--gold);height:100%}
+.menu{display:none}
+h2{font-size:clamp(40px,5vw,84px)}
+h3{font-size:clamp(24px,2.4vw,44px);font-weight:bold;letter-spacing:-.04em}
+form{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
+label{font-size:14px;min-width:0}
+input,select{display:block;width:100%;margin-top:8px;background:#090909;padding:14px;color-scheme:dark;border:1px solid #444;border-radius:8px;font-size:16px}
+form p{grid-column:span 2;font-size:15px}
+@media(max-width:1000px){nav{gap:2vw}.intro .btn{padding:0 17px;font-size:14px}}
+@media(max-width:799px){
+header{height:74px;gap:16px;z-index:5}
+.brand{font-size:22px;margin-right:auto}.brand i{width:22px;height:19px;margin-right:9px}
+header .btn{height:38px;padding:0 14px;font-size:13px;gap:5px}
+.menu{display:block}nav{display:none}nav.open{position:absolute;display:flex;background:#101010;inset:100% 0 auto;flex-direction:column;gap:24px;padding:30px}
+.hero{min-height:760px}
+.intro{top:14%;transform:none}
+h1{font-size:min(15vw,9svh);margin:17px 0}
+.intro p{max-width:88vw;font-size:16px;margin-bottom:20px}
+.intro .btn{height:47px;gap:7px}
+small{font-size:10px}
+.bottom{bottom:3%}.bottom a{font-size:0;gap:0}.track{width:52px}
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@media(max-width:370px){header{gap:8px}.intro .btn{padding:0 11px}}
+main{isolation:isolate}
+.stage{position:fixed;inset:0;z-index:-1;pointer-events:none;background:#08090b url(/cab.webp) right center/cover no-repeat}
+header{position:fixed;inset:0 0 auto;z-index:10;background:linear-gradient(#050609ee,#05060988);backdrop-filter:blur(12px)}
+header:after{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--gold);transform-origin:left;transform:scaleX(var(--travel,0))}
+.hero,.chapter{position:relative;min-height:max(100svh,660px);--shade:linear-gradient(90deg,#050609fa,#050609c9 28%,transparent 63%),linear-gradient(#06070977,transparent 32%,transparent 67%,#060709cc)}
+.chapter{display:flex;align-items:center;padding:120px var(--edge) 72px}
+.chapter.right{justify-content:flex-end;--shade:linear-gradient(270deg,#050609fa,#050609cf 29%,transparent 63%)}
+.chapter>div{width:38vw}
+.chapter p{margin-bottom:30px;color:#e1e2e4}
+#booking{--shade:linear-gradient(90deg,#07090afe 36%,#07090ad9 56%,transparent 82%)}
+#booking>div{width:min(56vw,850px)}
+form{gap:16px;margin-top:30px}
+form p{margin:0}
+input,select{min-width:0;padding:11px}
+footer{min-height:100svh;background:linear-gradient(transparent,#050609 89%);align-items:flex-end;padding-bottom:9vh}
+footer>div{display:flex;align-items:center;justify-content:space-between;width:100%;gap:24px;flex-wrap:wrap}
+@media(min-width:800px){
+.hero,.chapter{isolation:isolate}
+.hero:before,.chapter:before{content:"";position:absolute;inset:-14vh 0;background:var(--shade);z-index:-1;pointer-events:none;mask-image:linear-gradient(transparent,#000 23%,#000 77%,transparent)}
+.hero:before{top:0;mask-image:linear-gradient(#000 73%,transparent)}
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@media(max-width:1100px){form{grid-template-columns:1fr 1fr}form p{grid-column:1/-1}}
+@media(max-width:799px){
+.stage{background:linear-gradient(#070809 37%,transparent 60%,transparent 81%,#070809 96%),url(/cab.webp) 87% 93%/auto 53% no-repeat}
+.hero{min-height:max(760px,100svh);background:none}
+.chapter,.chapter.right,#booking{--shade:#050609d9;padding-block:100px 60px;min-height:80svh}
+.chapter>div,#booking>div{width:100%}
+form{grid-template-columns:1fr}
+footer>div{align-items:flex-start;flex-direction:column}
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+nav a:hover,em,small{color:var(--gold)}
