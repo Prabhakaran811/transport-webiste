@@ -160,8 +160,9 @@ function cameraController(camera:T.PerspectiveCamera,w:number,h:number,a:Pose){
  camera.position.set(forward,height,side).applyAxisAngle(new T.Vector3(0,1,0),yaw).add(a.point)
  camera.lookAt(a.point.x,a.point.y+1.09,a.point.z)
  camera.fov=fov
- camera.zoom=Math.min(1.15,w/h/2.08)
- camera.setViewOffset(w,h,-w*a.offset,-h*.05,w,h)
+ const compact=w<800
+ camera.zoom=Math.min(1.15,w/h/(compact?1.62:2.08))
+ camera.setViewOffset(w,h,compact?0:-w*a.offset,-h*(compact ? .21 : .05),w,h)
 }
 const evening=new T.Color('#172033'),morning=new T.Color('#c6cbd5')
 function environmentController(scene:T.Scene,sun:T.DirectionalLight,ambient:T.HemisphereLight,a:Pose){

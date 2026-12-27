@@ -1,15 +1,5 @@
+export type {SceneTimeline} from './timeline'
 import {finish,office,pickup} from './routePath'
-// Fractional chapters are interpolated from measured document offsets.
-export class SceneTimeline {
- progress=0
- current=0
- draw=()=>{}
- subscribe(draw:()=>void){
-  this.draw=draw
-  draw()
-  return ()=>{this.draw=()=>{}}
- }
-}
 export function pose(p:number){
  const ramp=(a:number,b:number)=>Math.min(1,Math.max(0,(p-a)/(b-a)))
  function ease(a:number,b:number){const t=ramp(a,b);return t*t*(3-2*t)}

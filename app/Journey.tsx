@@ -1,7 +1,10 @@
 'use client'
-import {Component,useEffect,useRef,useState,type ReactNode} from 'react'
-import {SceneTimeline} from './motion'
+import {Component,useCallback,useEffect,useRef,useState,type ReactNode} from 'react'
+import {SceneTimeline} from './timeline'
+import Cinema from './Cinema'
+import {desktopVideo,mobileVideo} from './cinemaManifest'
 import dynamic from 'next/dynamic'
+
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
 
@@ -15,16 +18,19 @@ class SceneBoundary extends Component<{children:ReactNode}>{
 
 export default function GlobalScrollController({children}:{children:ReactNode}){
  const root=useRef<HTMLElement>(null)
+ const [motion,setMotion]=useState(false)
+ const [videoFailed,setVideoFailed]=useState(false)
+ const onUnavailable=useCallback(()=>setVideoFailed(true),[])
  const [timeline]=useState(()=>new SceneTimeline())
- const [enabled,setEnabled]=useState(false)
+
  useEffect(()=>{
   gsap.registerPlugin(ScrollTrigger)
   const page=root.current!
   const sections=Array.from(page.querySelectorAll<HTMLElement>('[data-chapter]'))
   const media=gsap.matchMedia()
-  media.add('(min-width: 800px) and (prefers-reduced-motion: no-preference)',()=>{
-   if(!window.WebGL2RenderingContext)return
-   setEnabled(true)
+  media.add('(prefers-reduced-motion: no-preference)',()=>{
+
+   setMotion(true)
    const clock=timeline
    const tween={value:0}
    let stops:number[]=[]
@@ -53,16 +59,16 @@ export default function GlobalScrollController({children}:{children:ReactNode}){
    })
    const observer=new ResizeObserver(()=>ScrollTrigger.refresh())
    sections.forEach(section=>observer.observe(section))
-   return ()=>{observer.disconnect();setEnabled(false)}
+   return ()=>{observer.disconnect();setMotion(false)}
   })
   return ()=>media.revert()
  },[timeline])
  return <main ref={root}>
   <div className="stage" aria-hidden="true">
-   {enabled&&<SceneBoundary><GlobalScene progress={timeline}/></SceneBoundary>}
+   {motion && ((desktopVideo || mobileVideo) && !videoFailed
+    ? <Cinema progress={timeline} onUnavailable={onUnavailable}/>
+    : <SceneBoundary><GlobalScene progress={timeline}/></SceneBoundary>)}
   </div>
   {children}
  </main>
 }
-
-
